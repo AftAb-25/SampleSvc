@@ -25,101 +25,101 @@ var (
 		// For best results, ensure every assessment id is represented in this map
 		"OSPS-SA-01.01": {
 			/* When the project has made a release, the project documentation MUST
-include design documentation demonstrating all actions and actors
-within the system.
- */
+			include design documentation demonstrating all actions and actors
+			within the system.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-SA-02.01": {
 			/* When the project has made a release, the project documentation MUST
-include descriptions of all external software interfaces of the
-released software assets.
- */
+			include descriptions of all external software interfaces of the
+			released software assets.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-SA-03.01": {
 			/* When the project has made a release, the project MUST perform a
-security assessment to understand the most likely and impactful
-potential security problems that could occur within the software.
- */
+			security assessment to understand the most likely and impactful
+			potential security problems that could occur within the software.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-SA-03.02": {
 			/* When the project has made a release, the project MUST perform a threat
-modeling and attack surface analysis to understand and protect against
-attacks on critical code paths, functions, and interactions within the
-system.
- */
+			modeling and attack surface analysis to understand and protect against
+			attacks on critical code paths, functions, and interactions within the
+			system.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-01.01": {
 			/* While active, the project documentation MUST
-include a policy for coordinated vulnerability disclosure (CVD), with a clear
-timeframe for response.
- */
+			include a policy for coordinated vulnerability disclosure (CVD), with a clear
+			timeframe for response.
+			*/
 			reusable_steps.CheckCVDPolicy,
 		},
 		"OSPS-VM-02.01": {
 			/* While active, the project documentation MUST contain
-security contacts.
- */
+			security contacts.
+			*/
 			reusable_steps.CheckSecurityContacts,
 		},
 		"OSPS-VM-03.01": {
 			/* While active, the project documentation MUST
-provide a means for private vulnerability reporting directly to
-the security contacts within the project.
- */
+			provide a means for private vulnerability reporting directly to
+			the security contacts within the project.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-04.01": {
 			/* While active, the project documentation MUST
-publicly publish data about discovered vulnerabilities.
- */
+			publicly publish data about discovered vulnerabilities.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-04.02": {
 			/* While active, any vulnerabilities in the
-software components not affecting the project MUST be accounted for
-in a VEX document, augmenting the vulnerability report with
-non-exploitability details.
- */
+			software components not affecting the project MUST be accounted for
+			in a VEX document, augmenting the vulnerability report with
+			non-exploitability details.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-05.01": {
 			/* While active, the project documentation MUST include a policy that
-defines a threshold for remediation of SCA findings related to
-vulnerabilities and licenses.
- */
+			defines a threshold for remediation of SCA findings related to
+			vulnerabilities and licenses.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-05.02": {
 			/* While active, the project documentation MUST include a policy to
-address SCA violations prior to any release.
- */
+			address SCA violations prior to any release.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-05.03": {
 			/* While active, all changes to the project's codebase MUST be
-automatically evaluated against a documented policy for malicious
-dependencies and known vulnerabilities in dependencies, then blocked
-in the event of violations, except when declared and suppressed as
-non-exploitable.
- */
+			automatically evaluated against a documented policy for malicious
+			dependencies and known vulnerabilities in dependencies, then blocked
+			in the event of violations, except when declared and suppressed as
+			non-exploitable.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-06.01": {
 			/* While active, the project documentation MUST include a policy that
-defines a threshold for remediation of SAST findings.
- */
+			defines a threshold for remediation of SAST findings.
+			*/
 			reusable_steps.NotImplemented,
 		},
 		"OSPS-VM-06.02": {
 			/* While active, all changes to the project's codebase MUST be
-automatically evaluated against a documented policy for security
-weaknesses and blocked in the event of violations except when declared
-and suppressed as non-exploitable.
- */
+			automatically evaluated against a documented policy for security
+			weaknesses and blocked in the event of violations except when declared
+			and suppressed as non-exploitable.
+			*/
 			reusable_steps.NotImplemented,
 		},
 	}

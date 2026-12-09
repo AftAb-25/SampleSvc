@@ -36,14 +36,17 @@ var (
 	dataDir = "data/catalogs"
 )
 
-func main() {
-	if VersionPostfix != "" {
-		Version = fmt.Sprintf("%s-%s", Version, VersionPostfix)
+func fullVersion(version, postfix string) string {
+	if postfix != "" {
+		return fmt.Sprintf("%s-%s", version, postfix)
 	}
+	return version
+}
 
+func buildOrchestrator(version string) (*pluginkit.EvaluationOrchestrator, error) {
 	orchestrator := &pluginkit.EvaluationOrchestrator{
 		PluginName:    PluginName,
-		PluginVersion: Version,
+		PluginVersion: version,
 		PluginUri:     "github.com/AftAb-25/SampleSvc",
 		// Publisher and License are inert at run time and required only to publish
 		// to grc.store: Publisher is your grc.store namespace, License an SPDX expression.
@@ -61,8 +64,7 @@ func main() {
 	})
 
 	if err := orchestrator.AddReferenceCatalogs(dataDir, files); err != nil {
-		fmt.Printf("Error loading catalog: %v\n", err)
-		os.Exit(shared.InternalError)
+		return nil, fmt.Errorf("error loading catalog: %w", err)
 	}
 
 	orchestrator.AddRequiredVars(RequiredVars)
@@ -70,19 +72,35 @@ func main() {
 	// Typed registration: the SDK asserts the payload type once and keeps each
 	// step's function name in the results, so steps need no payload guard.
 	if err := pluginkit.AddEvaluationSuiteTyped(orchestrator, "osps-baseline", nil, evaluation_plans.Suite_osps_baseline); err != nil {
-		fmt.Printf("Error adding evaluation suite: %v\n", err)
-		os.Exit(shared.InternalError)
+		return nil, fmt.Errorf("error adding evaluation suite: %w", err)
+	}
+
+	return orchestrator, nil
+}
+
+func run(args []string) error {
+	version := fullVersion(Version, VersionPostfix)
+	orchestrator, err := buildOrchestrator(version)
+	if err != nil {
+		return err
 	}
 
 	runCmd := command.NewPluginCommands(
 		PluginName,
-		Version,
+		version,
 		GitCommitHash,
 		BuiltAt,
 		orchestrator,
 	)
+	if args != nil {
+		runCmd.SetArgs(args)
+	}
+	return runCmd.Execute()
+}
 
-	if err := runCmd.Execute(); err != nil {
+func main() {
+	if err := run(nil); err != nil {
+		fmt.Printf("%v\n", err)
 		os.Exit(shared.InternalError)
 	}
 }

@@ -40,6 +40,7 @@ func Loader(cfg *config.Config) (payload any, err error) {
 		"SECURITY.md",
 		"security.md",
 		filepath.Join(".github", "SECURITY.md"),
+		filepath.Join(".github", "security.md"),
 	}
 	for _, rel := range candidates {
 		full := filepath.Join(repoPath, rel)
