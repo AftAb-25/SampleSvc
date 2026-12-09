@@ -1,0 +1,18 @@
+loglevel: info
+write-directory: evaluation_results
+write: true
+output: yaml
+targets:
+  my-repo:
+    # After `pvtr install --local ./SampleSvc` (Linux/macOS) -> local/SampleSvc
+    # After `pvtr install --local ./SampleSvc.exe` (Windows) -> local/SampleSvc.exe
+    # Run `pvtr list --installed` to confirm the exact plugin name.
+    plugin: local/SampleSvc
+    policy:
+      catalogs:
+        - osps-baseline
+      applicability:
+        - maturity-1
+        - maturity-2
+    vars:
+      repo_path: ./testdata/sample-repo
